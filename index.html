@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+</head>
+<body>
+  <h2>Iniciar sesión</h2>
+
+  <input id="user" placeholder="Usuario">
+  <br><br>
+  <input id="pass" type="password" placeholder="Contraseña">
+  <br><br>
+  <button onclick="login()">Entrar</button>
+
+  <p id="result"></p>
+
+  <script>
+    async function login() {
+      const username = document.getElementById('user').value;
+      const password = document.getElementById('pass').value;
+
+      const success = await window.api.login({ username, password });
+
+      document.getElementById('result').innerText =
+        success ? 'Login correcto ✅' : 'Usuario o contraseña incorrectos ❌';
+    }
+  </script>
+</body>
+</html>
